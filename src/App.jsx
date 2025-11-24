@@ -2,6 +2,11 @@ import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar/Navbar.jsx";
 import MenuList from "./components/MenuList/MenuList.jsx";
 import "./App.css";
+import Layout from "./components/Layout/Layout.jsx";
+import Categorias from "./components/Paginas/Categorias.jsx";
+import CategoriasPaginas from "./components/Paginas/CategoriasPaginas.jsx";
+import MealDetail from "./components/Paginas/MealDetail.jsx";
+import Home from "./components/Paginas/Home.jsx";
 
 function App() {
   const [items, setItems] = useState([]);
@@ -11,20 +16,18 @@ function App() {
 
   useEffect(() => {
     const fetchMeals = async () => {
+      setIsLoading(true);
       try {
         const res = await fetch("https://www.themealdb.com/api/json/v1/1/search.php?s=");
-        if (!res.ok) throw new Error("Error al obtener los datos");
+        if (!res.ok) throw new Error("Error al obtener datos de TheMealDB");
         const data = await res.json();
-
-        // Normalizamos los datos y agregamos precios aleatorios
-        const meals = data.meals.map((meal) => ({
+        const meals = (data.meals || []).map((meal) => ({
           id: meal.idMeal,
           name: meal.strMeal,
           category: meal.strCategory,
           thumb: meal.strMealThumb,
-          price: (Math.random() * 15 + 5).toFixed(2), // precios entre 5 y 20 €
+          price: (Math.random() * 15 + 5).toFixed(2), // 5 - 20 €
         }));
-
         setItems(meals);
         setIsLoading(false);
       } catch (err) {
@@ -36,19 +39,30 @@ function App() {
     fetchMeals();
   }, []);
 
+  // filtro por buscador (Navbar)
   const filteredItems = items.filter((item) =>
     item.name.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
-    <div>
-      <Navbar/>
-      <div className="container">
-        {isLoading && <p className="status">Cargando menú...</p>}
-        {error && <p className="status error">❌ {error}</p>}
-        {!isLoading && !error && <MenuList items={filteredItems} />}
-      </div>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Layout search={search} setSearch={setSearch} />}>
+          <Route
+            index
+            element={<Home items={filteredItems} isLoading={isLoading} error={error} />}
+          />
+          <Route path="categories" element={<Categories />} />
+          <Route
+            path="category/:category"
+            element={<CategoryPage />}
+          />
+          <Route path="meal/:id" element={<MealDetail />} />
+          {/* 404 simple */}
+          <Route path="*" element={<div style={{padding:20}}>Página no encontrada</div>} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 

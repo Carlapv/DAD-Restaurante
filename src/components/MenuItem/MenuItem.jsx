@@ -1,16 +1,17 @@
-import "./MenuItem.css";
+import React from "react";
+import { Link } from "react-router-dom";
 
-function MenuItem({ item }) {
-    return (
-      <div className="card">
-        <img src={item.thumb} alt={item.name} className="card-img" />
-        <div className="card-body">
-          <h2>{item.name}</h2>
-          <p className="category">{item.category}</p>
-          <p className="price"> {item.price} €</p>
+export default function MenuItem({ item }) {
+  return (
+    <div className="menu-item">
+      <Link to={`/meal/${item.id}`} className="menu-item__link">
+        <img src={item.thumb} alt={item.name} className="menu-item__img" />
+        <div className="menu-item__body">
+          <h2 className="menu-item__name">{item.name}</h2>
+          <p className="menu-item__category">{item.category}</p>
+          <p className="menu-item__price">💰 {item.price} €</p>
         </div>
-      </div>
-    );
-  }
-
-  export default MenuItem;
+      </Link>
+    </div>
+  );
+}
