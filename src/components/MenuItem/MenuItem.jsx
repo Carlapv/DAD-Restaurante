@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import "./MenuItem.css";
 
 export default function MenuItem({ item }) {
   return (
@@ -9,7 +10,7 @@ export default function MenuItem({ item }) {
         <div className="menu-item__body">
           <h2 className="menu-item__name">{item.name}</h2>
           <p className="menu-item__category">{item.category}</p>
-          <p className="menu-item__price">💰 {item.price} €</p>
+          <p className="menu-item__price"> {item.price} €</p>
         </div>
       </Link>
     </div>

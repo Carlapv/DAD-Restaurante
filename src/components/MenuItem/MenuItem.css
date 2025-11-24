@@ -1,35 +1,50 @@
-.card {
-    background-color: white;
-    border-radius: 10px;
+.menu-item {
+    border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.2s;
-    
-    
-  }
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease-in-out;
+}
 
-  .card-img {
+.menu-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.menu-item__link {
+    text-decoration: none;
+    color: var(--text-color);
+    display: block;
+}
+
+.menu-item__img {
     width: 100%;
-    height: 180px;
+    height: 200px;
     object-fit: cover;
-  }
-  
-  .card-body {
-    padding: 1rem;
-    text-align: center;
-  }
+}
 
-  .card:hover {
-    transform: scale(1.03);
-  }
-  
-  
-  .category {
-    color: #888;
-  }
-  
-  .price {
+.menu-item__body {
+    padding: 15px;
+}
+
+.menu-item__name {
+    font-size: 1.25rem;
+    margin-bottom: 5px;
+    color: var(--primary-color);
+    text-align: center;
+}
+
+.menu-item__category {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.menu-item__price {
     font-weight: bold;
-    color: #138422;
-  }
-  
+    font-size: 1.1rem;
+    color: var(--secondary-color);
+    text-align: right;
+    color: red;
+}

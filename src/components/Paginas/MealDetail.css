@@ -1,0 +1,59 @@
+.meal-detail {
+    display: flex;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.meal-detail__img {
+    width: 40%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.meal-detail__info {
+    width: 60%;
+}
+
+.meal-detail__info h2 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    font-size: 2em;
+}
+
+.meal-detail__info .category {
+    font-style: italic;
+    color: #777;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.meal-detail__info .price {
+    font-size: 1.5em;
+    color: var(--secondary-color);
+    margin-bottom: 25px;
+    text-align: right;
+}
+
+.meal-detail__info h3 {
+    color: #555;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 5px;
+}
+
+@media (max-width: 768px) {
+    .meal-detail {
+        flex-direction: column;
+        margin: 20px;
+    }
+    .meal-detail__img,
+    .meal-detail__info {
+        width: 100%;
+    }
+}

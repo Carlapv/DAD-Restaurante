@@ -1,7 +1,6 @@
 import React from "react";
-import MenuList from "../MenuList/MenuList";
-
-
+import MenuList from "../MenuList/MenuList.jsx"; 
+import "./Home.css";
 
 export default function Home({ items, isLoading, error }) {
   return (

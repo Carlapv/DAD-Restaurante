@@ -1,0 +1,23 @@
+.categories-grid {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 20px 0;
+    justify-content: center;
+}
+
+.category-card {
+    text-decoration: none;
+    color: white;
+    background-color: var(--secondary-color);
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: var(--shadow);
+}
+
+.category-card:hover {
+    background-color: #303f9f;
+    transform: translateY(-2px);
+}
